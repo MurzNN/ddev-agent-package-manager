@@ -1,0 +1,4 @@
+#ddev-generated
+# Install Microsoft APM (Agent Package Manager) into the DDEV web image.
+# https://microsoft.github.io/apm/getting-started/installation/
+RUN curl -sSL https://aka.ms/apm-unix | sh -s -- --prefix /usr/local

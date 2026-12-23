@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+#ddev-generated
+## Description: Run Microsoft APM (Agent Package Manager) in the web container
+## Usage: apm [flags] [args]
+## Example: "ddev apm --version"
+## ExecRaw: true
+## HostWorkingDir: true
+## MutagenSync: true
+
+apm "$@"

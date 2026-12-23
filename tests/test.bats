@@ -40,17 +40,27 @@ setup() {
 }
 
 health_checks() {
-  # Do something useful here that verifies the add-on
-
-  # You can check for specific information in headers:
-  # run curl -sfI https://${PROJNAME}.ddev.site
-  # assert_output --partial "HTTP/2 200"
-  # assert_output --partial "test_header"
-
-  # Or check if some command gives expected output:
-  DDEV_DEBUG=true run ddev launch
+  # Confirm the add-on installed its web image Dockerfile.
+  assert_file_exist .ddev/web-build/Dockerfile.agent-package-manager
+  run grep -F "curl -sSL https://aka.ms/apm-unix | sh -s -- --prefix /usr/local" .ddev/web-build/Dockerfile.agent-package-manager
   assert_success
-  assert_output --partial "FULLURL https://${PROJNAME}.ddev.site"
+
+  # Verify APM is installed in the web container at the requested prefix.
+  run ddev exec 'command -v apm'
+  assert_success
+  assert_output --partial "/usr/local/bin/apm"
+
+  run ddev exec apm --version
+  assert_success
+  assert_output --partial "Agent Package Manager"
+
+  run ddev apm --version
+  assert_success
+  assert_output --partial "Agent Package Manager"
+
+  run ddev apm --help
+  assert_success
+  assert_output --partial "install"
 }
 
 teardown() {

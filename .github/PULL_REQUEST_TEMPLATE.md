@@ -19,6 +19,7 @@
 ```bash
 ddev add-on get MurzNN/ddev-agent-package-manager --pr REPLACE_ME_WITH_THIS_PR_NUMBER
 ddev restart
+ddev apm --version
 ```
 
 ## Automated Testing Overview

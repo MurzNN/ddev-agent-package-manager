@@ -7,7 +7,9 @@
 
 ## Overview
 
-This add-on integrates Agent Package Manager into your [DDEV](https://ddev.com/) project.
+This add-on installs [Microsoft APM (Agent Package Manager)](https://microsoft.github.io/apm/) into your [DDEV](https://ddev.com/) project.
+
+APM is the dependency manager for agent skills, plugins, and MCP servers. This add-on builds the `apm` CLI into the DDEV web image so you can manage those packages from the project container.
 
 ## Installation
 
@@ -16,33 +18,25 @@ ddev add-on get MurzNN/ddev-agent-package-manager
 ddev restart
 ```
 
+The add-on installs APM during the web image build with:
+
+```dockerfile
+RUN curl -sSL https://aka.ms/apm-unix | sh -s -- --prefix /usr/local
+```
+
 After installation, make sure to commit the `.ddev` directory to version control.
 
 ## Usage
 
 | Command | Description |
 | ------- | ----------- |
-| `ddev describe` | View service status and used ports for Agent Package Manager |
-| `ddev logs -s agent-package-manager` | Check Agent Package Manager logs |
-| `ddev ssh -s agent-package-manager` | Open a shell in the Agent Package Manager container |
+| `ddev apm` | Run APM from within the web container |
+| `ddev apm --version` | Show the installed APM version |
+| `ddev apm --help` | Show APM help |
 
-## Advanced Customization
+Please refer to the documentation at [microsoft.github.io/apm](https://microsoft.github.io/apm/).
 
-To change the Docker image:
-
-```bash
-ddev dotenv set .ddev/.env.agent-package-manager --agent-package-manager-docker-image="ddev/ddev-utilities:latest"
-ddev add-on get MurzNN/ddev-agent-package-manager
-ddev restart
-```
-
-Make sure to commit the `.ddev/.env.agent-package-manager` file to version control.
-
-All customization options (use with caution):
-
-| Variable | Flag | Default |
-| -------- | ---- | ------- |
-| `AGENT_PACKAGE_MANAGER_DOCKER_IMAGE` | `--agent-package-manager-docker-image` | `ddev/ddev-utilities:latest` |
+APM downloads packages from git repositories, and the DDEV web image already includes git.
 
 ## Credits
 

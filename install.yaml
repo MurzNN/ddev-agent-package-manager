@@ -1,6 +1,7 @@
 name: agent-package-manager
 
 project_files:
-  - docker-compose.agent-package-manager.yaml
+  - commands/web/apm
+  - web-build/Dockerfile.agent-package-manager
 
 ddev_version_constraint: '>= v1.24.10'
